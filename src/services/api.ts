@@ -34,8 +34,8 @@ const api = axios.create({
   baseURL: "https://www.thecocktaildb.com/api/json/v1/1/"
 });
 
-export const searchCocktails = async (): Promise<CocktailType[]> => {
-  const res = await api.get<CocktailResponse>("search.php?s=margarita");
+export const searchCocktails = async (query: string = "margarita"): Promise<CocktailType[]> => {
+  const res = await api.get<CocktailResponse>(`search.php?s=${query}`);
   return res.data.drinks ?? [];
 };
 
